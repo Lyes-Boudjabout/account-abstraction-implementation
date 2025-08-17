@@ -64,8 +64,9 @@ contract MinimalAccountTest is Test {
         bytes memory functionData = abi.encodeWithSelector(ERC20Mock.mint.selector, address(minimalAccount), AMOUNT);
         bytes memory executeCallData =
             abi.encodeWithSelector(MinimalAccount.execute.selector, destination, value, functionData);
-        PackedUserOperation memory packedUserOp =
-            sendPackedUserOps.generateSignedUserOperation(executeCallData, helperConfig.getConfig(), address(minimalAccount));
+        PackedUserOperation memory packedUserOp = sendPackedUserOps.generateSignedUserOperation(
+            executeCallData, helperConfig.getConfig(), address(minimalAccount)
+        );
         bytes32 userOperationHash = minimalAccount.getEntryPoint().getUserOpHash(packedUserOp);
 
         address recoveredSigner = ECDSA.recover(userOperationHash.toEthSignedMessageHash(), packedUserOp.signature);
@@ -80,8 +81,9 @@ contract MinimalAccountTest is Test {
         bytes memory functionData = abi.encodeWithSelector(ERC20Mock.mint.selector, address(minimalAccount), AMOUNT);
         bytes memory executeCallData =
             abi.encodeWithSelector(MinimalAccount.execute.selector, destination, value, functionData);
-        PackedUserOperation memory packedUserOp =
-            sendPackedUserOps.generateSignedUserOperation(executeCallData, helperConfig.getConfig(), address(minimalAccount));
+        PackedUserOperation memory packedUserOp = sendPackedUserOps.generateSignedUserOperation(
+            executeCallData, helperConfig.getConfig(), address(minimalAccount)
+        );
         bytes32 userOperationHash = minimalAccount.getEntryPoint().getUserOpHash(packedUserOp);
         uint256 missingAccountFunds = 1e18;
 
@@ -98,9 +100,10 @@ contract MinimalAccountTest is Test {
         bytes memory functionData = abi.encodeWithSelector(ERC20Mock.mint.selector, address(minimalAccount), AMOUNT);
         bytes memory executeCallData =
             abi.encodeWithSelector(MinimalAccount.execute.selector, destination, value, functionData);
-        PackedUserOperation memory packedUserOp =
-            sendPackedUserOps.generateSignedUserOperation(executeCallData, helperConfig.getConfig(), address(minimalAccount));
-        
+        PackedUserOperation memory packedUserOp = sendPackedUserOps.generateSignedUserOperation(
+            executeCallData, helperConfig.getConfig(), address(minimalAccount)
+        );
+
         vm.deal(address(minimalAccount), AMOUNT);
         PackedUserOperation[] memory ops = new PackedUserOperation[](1);
         ops[0] = packedUserOp;

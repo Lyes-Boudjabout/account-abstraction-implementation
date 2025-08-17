@@ -25,11 +25,13 @@ contract SendPackedUserOps is Script {
         bytes32 userOpHash = IEntryPoint(config.entryPoint).getUserOpHash(userOp);
         bytes32 digest = userOpHash.toEthSignedMessageHash();
 
-        uint8 v; bytes32 r; bytes32 s;
+        uint8 v;
+        bytes32 r;
+        bytes32 s;
         if (block.chainid == 31337) {
-            (v, r, s) = vm.sign(ANVIL_DEFAULT_KEY, digest); 
+            (v, r, s) = vm.sign(ANVIL_DEFAULT_KEY, digest);
         } else {
-            (v, r, s) = vm.sign(config.account, digest); 
+            (v, r, s) = vm.sign(config.account, digest);
         }
         userOp.signature = abi.encodePacked(r, s, v); // The order is important !!!!
 
