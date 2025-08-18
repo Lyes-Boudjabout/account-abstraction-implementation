@@ -2,7 +2,7 @@
 pragma solidity ^0.8.8;
 
 import {Script} from "forge-std/Script.sol";
-// import {EntryPoint} from "lib/account-abstraction/contracts/core/EntryPoint.sol";
+import {EntryPoint} from "lib/account-abstraction/contracts/core/EntryPoint.sol";
 
 struct NetworkConfig {
     address entryPoint;
@@ -55,10 +55,10 @@ contract HelperConfig is Script {
         }
 
         vm.startBroadcast(ANVIL_DEFAULT_ACCOUNT);
-        // EntryPoint entryPoint = new EntryPoint();
+        EntryPoint entryPoint = new EntryPoint();
         vm.stopBroadcast();
 
-        localNetworkConfig = NetworkConfig({entryPoint: address(0), account: ANVIL_DEFAULT_ACCOUNT});
+        localNetworkConfig = NetworkConfig({entryPoint: address(entryPoint), account: ANVIL_DEFAULT_ACCOUNT});
 
         return localNetworkConfig;
     }
